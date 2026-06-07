@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aryan Rai — Fullstack Developer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #0f0f18;
+      --bg3: #13131f;
+      --card: #14141f;
+      --border: rgba(139, 92, 246, 0.15);
+      --purple: #8b5cf6;
+      --violet: #7c3aed;
+      --pink: #a78bfa;
+      --accent: #c4b5fd;
+      --glow: rgba(139, 92, 246, 0.3);
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --mono: 'Space Mono', monospace;
+      --display: 'Syne', sans-serif;
+      --body: 'DM Sans', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Cursor */
+    .cursor {
+      width: 10px;
+      height: 10px;
+      background: var(--purple);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease;
+      mix-blend-mode: screen;
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.15s ease;
+    }
+
+    /* Noise */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--violet);
+      border-radius: 2px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 16px;
+      color: var(--purple);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span {
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::before {
+      content: './';
+      color: var(--purple);
+      margin-right: 2px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::before {
+      opacity: 1;
+    }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 60px 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(124, 58, 237, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 30% 30% at 90% 10%, rgba(167, 139, 250, 0.06) 0%, transparent 40%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--purple);
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 32px;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--purple);
+      border-radius: 50%;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.2
+      }
+    }
+
+    .hero-name {
+      font-family: var(--display);
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-role {
+      font-family: var(--mono);
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--purple);
+      margin-bottom: 28px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-role .cursor-blink {
+      animation: blink 1s infinite;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--violet);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 14px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      border: none;
+      cursor: none;
+      transition: all 0.2s;
+      box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--purple);
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 14px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      cursor: none;
+      transition: all 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--purple);
+      background: rgba(139, 92, 246, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--purple), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 0.4
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 120px 60px;
+      position: relative;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--purple);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--purple);
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 60px;
+    }
+
+    /* ABOUT */
+    #about {
+      background: var(--bg2);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 16px;
+      color: rgba(226, 232, 240, 0.75);
+      line-height: 1.85;
+      margin-bottom: 20px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .about-text p strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .skill-category {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      transition: border-color 0.2s;
+    }
+
+    .skill-category:hover {
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .skill-cat-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--purple);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(139, 92, 246, 0.08);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      padding: 4px 12px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 40px;
+    }
+
+    .stat {
+      background: var(--card);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--display);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--purple);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* PROJECTS */
+    #projects {
+      background: var(--bg);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--violet), var(--pink));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(139, 92, 246, 0.35);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(139, 92, 246, 0.12);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-header {
+      padding: 28px 28px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .project-link {
+      width: 34px;
+      height: 34px;
+      background: rgba(139, 92, 246, 0.08);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.2s;
+      cursor: none;
+    }
+
+    .project-link:hover {
+      background: rgba(139, 92, 246, 0.2);
+      color: var(--accent);
+      border-color: rgba(139, 92, 246, 0.4);
+    }
+
+    .project-body {
+      padding: 0 28px 28px;
+    }
+
+    .project-title {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--purple);
+      background: rgba(139, 92, 246, 0.08);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* MINI PROJECT CARDS */
+    .mini-proj-card {
+      flex-shrink: 0;
+      width: 180px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.25s;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-proj-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--violet), var(--pink));
+      transform: scaleX(0);
+      transition: transform 0.25s;
+      transform-origin: left;
+    }
+
+    .mini-proj-card:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(139, 92, 246, 0.15);
+      z-index: 10;
+      position: relative;
+    }
+
+    .mini-proj-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .mpc-emoji {
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+
+    .mpc-name {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+
+    .mpc-tech {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
+    /* CONTACT */
+    #contact {
+      background: var(--bg2);
+    }
+
+    .section-sub {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 56px;
+      max-width: 480px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: none;
+    }
+
+    .info-card:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      background: rgba(139, 92, 246, 0.05);
+      transform: translateX(6px);
+    }
+
+    .info-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--purple);
+    }
+
+    .info-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .info-arrow {
+      margin-left: auto;
+      color: var(--muted);
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .info-card:hover .info-arrow {
+      color: var(--purple);
+      transform: translateX(4px);
+    }
+
+    .availability {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .avail-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse-green 2s infinite;
+    }
+
+    @keyframes pulse-green {
+
+      0%,
+      100% {
+        box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+      }
+
+      50% {
+        box-shadow: 0 0 16px rgba(34, 197, 94, 0.9);
+      }
+    }
+
+    .avail-text {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .avail-text strong {
+      color: #22c55e;
+    }
+
+    .contact-form-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      position: relative;
+    }
+
+    .contact-form-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--violet), var(--pink), transparent);
+    }
+
+    .form-title {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .form-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--purple);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .form-input,
+    .form-textarea {
+      background: rgba(139, 92, 246, 0.04);
+      border: 1px solid rgba(139, 92, 246, 0.12);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s;
+      resize: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(100, 116, 139, 0.6);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: rgba(139, 92, 246, 0.45);
+      background: rgba(139, 92, 246, 0.06);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.08);
+    }
+
+    .form-textarea {
+      min-height: 110px;
+    }
+
+    .btn-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--violet), var(--purple));
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 15px 32px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      width: 100%;
+      margin-top: 8px;
+      transition: all 0.25s;
+      box-shadow: 0 0 28px rgba(124, 58, 237, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-submit::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .btn-submit:hover::after { opacity: 1; }
+
+    .btn-submit:hover {
+      box-shadow: 0 0 44px rgba(139, 92, 246, 0.55);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    footer p:first-child {
+      font-size: 15px;
+    }
+
+    footer span {
+      color: var(--purple);
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .cursor, .cursor-ring { display: none !important; }
+      * { cursor: auto !important; }
+
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+
+      section, #home { padding: 80px 20px; }
+
+      .hero-name { font-size: clamp(52px, 14vw, 80px); }
+      .hero-desc { font-size: 14px; line-height: 1.7; }
+      .hero-cta { flex-wrap: wrap; gap: 10px; }
+      .hero-cta a { flex: 1 1 auto; justify-content: center; min-width: 130px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-text p { font-size: 15px; line-height: 1.8; overflow-wrap: break-word; word-break: break-word; }
+
+      .skills-grid { gap: 12px; }
+      .skill-tags { gap: 8px; }
+
+      .projects-grid { grid-template-columns: 1fr; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 24px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+
+      #toast { left: 16px !important; right: 16px !important; bottom: 20px !important; min-width: unset !important; }
+
+      footer { flex-direction: column; gap: 12px; padding: 24px; text-align: center; }
+      .hero-scroll { left: 24px; }
+
+      /* Override inline padding on mini-projects section */
+      #mini-projects { padding: 60px 20px !important; }
+
+      /* Ensure submit button is never hidden */
+      .btn-submit { display: flex !important; visibility: visible !important; opacity: 1 !important; }
+    }
+
+    .btn-resume {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: none;
+      transition: all 0.25s;
+      text-decoration: none;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: var(--purple);
+      background: rgba(139, 92, 246, 0.07);
+      letter-spacing: 0.02em;
+    }
+    .btn-resume:hover {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: var(--purple);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
+    }
+    .btn-resume svg { transition: transform 0.25s; }
+    .btn-resume:hover svg { transform: translateY(2px); }
+
+    /* GitHub section header */
+    .github-section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .github-profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.25s;
+      cursor: none;
+    }
+
+    .github-profile-btn:hover {
+      border-color: var(--purple);
+      background: rgba(139, 92, 246, 0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
+    }
+
+    /* Mobile tweaks for github header */
+    @media (max-width: 768px) {
+      .github-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .github-profile-btn {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">&lt;<span>Aryan.R</span> /&gt;</div>
+    <ul class="nav-links">
+      <li><a href="#home">home</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#mini-projects">mini</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">available for work</div>
+      <h1 class="hero-name">Aryan<br>Rai.</h1>
+      <p class="hero-role"><span class="cursor-blink">_</span></p>
+      <p class="hero-desc">I build end-to-end web applications — from pixel-perfect UIs to scalable backends — turning
+        ideas into fast, reliable, and beautifully crafted digital products.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          View Projects
+        </a>
+        <a href="#contact" class="btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,12 2,6" />
+          </svg>
+          Get in Touch
+        </a>
+        <a href="resume.pdf" download="Aryan_Rai_Resume.pdf" class="btn-resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Resume
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      scroll down
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="fade-up">
+      <div class="section-tag">about me</div>
+      <h2 class="section-title">Who I Am</h2>
+    </div>
+    <div class="about-grid fade-up">
+      <div class="about-text">
+        <p>Hey! I'm <strong>Aryan Rai</strong>, a passionate <strong>Fullstack Developer</strong> who loves building
+          complete web products — from sleek, interactive frontends to robust, well-architected backends.</p>
+        <p>On the frontend, I craft modern, responsive UIs with <strong>React, JavaScript, and Tailwind CSS</strong>,
+          bringing them to life with smooth animations via <strong>GSAP & Framer Motion</strong>. On the backend, I
+          design and build <strong>REST APIs, server-side logic, and database schemas</strong> using <strong>Node.js,
+            Express, and MongoDB</strong>.</p>
+        <p>I care about the full picture — clean code, great performance, and an experience that feels as good as it
+          looks. Whether it's a landing page or a full-featured app, I own it from the first commit to the final
+          deployment.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">18+</div>
+            <div class="stat-label">Skills</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">12+</div>
+            <div class="stat-label">Mini Apps</div>
+          </div>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <div class="skill-cat-title">Frontend & Languages</div>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">Java</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Backend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express</span>
+            <span class="skill-tag">JWT</span>
+            <span class="skill-tag">Sequelize</span>
+            <span class="skill-tag">DataBase</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Animations</div>
+          <div class="skill-tags">
+            <span class="skill-tag">GSAP</span>
+            <span class="skill-tag">Framer Motion</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Tools</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">Responsive Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="fade-up">
+      <div class="section-tag">my work</div>
+      <h2 class="section-title">Featured Projects</h2>
+    </div>
+    <div class="projects-grid fade-up">
+
+      <!-- ElevateU -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🎓</div>
+          <div class="project-links">
+            <a href="https://github.com/ar-AryanRai/Edvana" class="project-link" title="GitHub"><svg width="14"
+                height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg></a>
+            <a href="https://edvana.netlify.app/" class="project-link" title="Live Demo"><svg width="14" height="14"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">ElevateU — Ed-Tech Platform</h3>
+          <p class="project-desc">An education technology platform designed to elevate learning experiences with a
+            modern, engaging interface and seamless user interactions.</p>
+          <div class="tech-stack">
+            <span class="tech-badge">React</span><span class="tech-badge">JavaScript</span><span
+              class="tech-badge">Tailwind CSS</span><span class="tech-badge">GSAP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Management App -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">✅</div>
+          <div class="project-links">
+            <a href="https://github.com/ar-AryanRai/StaffSync" class="project-link" title="GitHub"><svg width="14"
+                height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg></a>
+            <a href="https://efficio-ems.netlify.app/" class="project-link" title="Live Demo"><svg width="14"
+                height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Task Management App</h3>
+          <p class="project-desc">A clean and intuitive task management application to help users organize, track, and
+            manage their daily tasks efficiently with a smooth UI.</p>
+          <div class="tech-stack">
+            <span class="tech-badge">React</span><span class="tech-badge">JavaScript</span><span
+              class="tech-badge">CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Space Odyssey -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🚀</div>
+          <div class="project-links">
+            <a href="https://github.com/ar-AryanRai/CosmicCart" class="project-link" title="GitHub"><svg width="14"
+                height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg></a>
+            <a href="https://cosmic-cart.netlify.app/" class="project-link" title="Live Demo"><svg width="14"
+                height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Ecommerce — Space Odyssey</h3>
+          <p class="project-desc">A space-themed e-commerce website with an immersive design, product listings, and a
+            smooth shopping experience built with modern web tech.</p>
+          <div class="tech-stack">
+            <span class="tech-badge">HTML</span><span class="tech-badge">CSS</span><span
+              class="tech-badge">JavaScript</span><span class="tech-badge">Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thirtysixstudio Clone -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🎬</div>
+          <div class="project-links">
+            <a href="https://github.com/ar-AryanRai/Thirtysixstudio-Clone" class="project-link" title="GitHub"><svg
+                width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg></a>
+            <a href="https://36studio-clone.netlify.app/" class="project-link" title="Live Demo"><svg width="14"
+                height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Thirtysixstudio Clone</h3>
+          <p class="project-desc">A pixel-perfect clone of the award-winning Thirtysixstudio website, recreating its
+            stunning scroll animations and visual effects using GSAP.</p>
+          <div class="tech-stack">
+            <span class="tech-badge">HTML</span><span class="tech-badge">CSS</span><span
+              class="tech-badge">JavaScript</span><span class="tech-badge">GSAP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SliceHub -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🍕</div>
+          <div class="project-links">
+            <a href="https://github.com/ar-AryanRai/SliceHub" class="project-link" title="GitHub"><svg width="14"
+                height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg></a>
+            <a href="https://slice-hub.netlify.app/" class="project-link" title="Live Demo"><svg width="14" height="14"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">SliceHub — Animated Website</h3>
+          <p class="project-desc">A visually rich animated website with smooth transitions, creative layouts, and
+            engaging micro-interactions powered by GSAP and Framer Motion.</p>
+          <div class="tech-stack">
+            <span class="tech-badge">HTML</span><span class="tech-badge">CSS</span><span
+              class="tech-badge">JavaScript</span><span class="tech-badge">GSAP</span><span class="tech-badge">Framer
+              Motion</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Data Table Manager -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📊</div>
+          <div class="project-links">
+            <a href="https://github.com/ar-AryanRai/Dynamic-Data-Table-Manager" target="_blank" class="project-link"
+              title="GitHub"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg></a>
+            <a href="https://table-craft.netlify.app/" target="_blank" class="project-link" title="Live Demo"><svg
+                width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Dynamic Data Table Manager</h3>
+          <p class="project-desc">A full-featured data table manager with light/dark theme toggle, CSV import & export,
+            add/delete rows, and column management — including adding new columns and hiding unnecessary ones for a
+            clean view.</p>
+          <div class="tech-stack">
+            <span class="tech-badge">React</span><span class="tech-badge">JavaScript</span><span
+              class="tech-badge">Tailwind CSS</span><span class="tech-badge">CSV Parser</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section id="mini-projects" style="background: var(--bg2); padding: 80px 60px;">
+    <div class="fade-up">
+      <div class="section-tag">mini projects</div>
+      <div class="github-section-header">
+        <div>
+          <h2 class="section-title" style="margin-bottom:8px;">More on GitHub</h2>
+          <p style="font-size:15px; color:var(--muted); line-height:1.7; max-width:420px;">Small experiments that sharpened my skills. All source code is public.</p>
+        </div>
+        <a href="https://github.com/ar-AryanRai" target="_blank" class="github-profile-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          View Profile
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll track -->
+    <div style="position:relative;overflow-x:clip;overflow-y:visible;padding-top:12px;margin-top:-12px;"
+      class="fade-up">
+      <div
+        style="position:absolute;top:12px;right:0;bottom:16px;width:80px;background:linear-gradient(90deg,transparent,var(--bg2));pointer-events:none;z-index:2;">
+      </div>
+      <div id="miniScroll"
+        style="display:flex;gap:14px;overflow-x:auto;padding-bottom:16px;padding-top:6px;padding-right:80px;scrollbar-width:thin;scrollbar-color:rgba(139,92,246,0.3) transparent;">
+
+        <!-- Law Firm -->
+        <a href="https://github.com/ar-AryanRai/LawFirmApp" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🎨</div>
+          <div class="mpc-name">LawFirm UI/UX Prototype</div>
+          <div class="mpc-tech">Figma · 5 Pages · Responsive</div>
+        </a>
+
+        <!-- CoCart -->
+        <a href="https://github.com/ar-AryanRai/cart-reactjs" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🛒</div>
+          <div class="mpc-name">CoCart — Shopping Cart</div>
+          <div class="mpc-tech">React · JavaScript · CSS</div>
+        </a>
+
+        <!-- Bug-Bash -->
+        <a href="https://github.com/ar-AryanRai/Bug-Bash" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🐛</div>
+          <div class="mpc-name">Bug-Bash</div>
+          <div class="mpc-tech">HTML · CSS · JS</div>
+        </a>
+
+        <!-- Drumstick -->
+        <a href="https://github.com/ar-AryanRai/Drum-Stick" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🥁</div>
+          <div class="mpc-name">Drumstick</div>
+          <div class="mpc-tech">HTML · CSS · JS</div>
+        </a>
+
+        <!-- Calculator -->
+        <a href="https://github.com/ar-AryanRai/React-Calculator" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🧮</div>
+          <div class="mpc-name">Calculator</div>
+          <div class="mpc-tech">Tailwind · JSX · React</div>
+        </a>
+
+        <!-- Mouse Move Shadow -->
+        <a href="https://github.com/ar-AryanRai/Mouse-Move-Shadow" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🖱️</div>
+          <div class="mpc-name">Mouse Move Shadow</div>
+          <div class="mpc-tech">JavaScript</div>
+        </a>
+
+        <!-- CSS Variable with JS -->
+        <a href="https://github.com/ar-AryanRai/CSS-Variable" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🎨</div>
+          <div class="mpc-name">CSS Variable with JS</div>
+          <div class="mpc-tech">CSS · JavaScript</div>
+        </a>
+
+        <!-- JS Clock -->
+        <a href="https://github.com/ar-AryanRai/Clock" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🕐</div>
+          <div class="mpc-name">JS Clock</div>
+          <div class="mpc-tech">JavaScript</div>
+        </a>
+
+        <!-- Color Flipper -->
+        <a href="https://github.com/ar-AryanRai/Color-Flipper" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🎨</div>
+          <div class="mpc-name">Color Flipper</div>
+          <div class="mpc-tech">JavaScript</div>
+        </a>
+
+        <!-- To Do App -->
+        <a href="https://github.com/ar-AryanRai/ToDo-App" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">✅</div>
+          <div class="mpc-name">To-Do App</div>
+          <div class="mpc-tech">HTML · CSS · JS</div>
+        </a>
+
+        <!-- Fetch API / Axios -->
+        <a href="https://github.com/ar-AryanRai/API-Fetch" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🔗</div>
+          <div class="mpc-name">Fetch API / Axios</div>
+          <div class="mpc-tech">JavaScript</div>
+        </a>
+
+        <!-- Landing Page -->
+        <a href="https://github.com/ar-AryanRai/Landing-page" target="_blank" class="mini-proj-card">
+          <div class="mpc-emoji">🌐</div>
+          <div class="mpc-name">Landing Page</div>
+          <div class="mpc-tech">HTML · CSS</div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div
+      style="display:flex;align-items:center;gap:32px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(139,92,246,0.08);flex-wrap:wrap;"
+      class="fade-up">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--purple);">12+</div>
+        <div
+          style="font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;">
+          Mini<br>Projects</div>
+      </div>
+      <div style="width:1px;height:32px;background:rgba(255,255,255,0.06);"></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--purple);">6</div>
+        <div
+          style="font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;">
+          Featured<br>Projects</div>
+      </div>
+      <div style="width:1px;height:32px;background:rgba(255,255,255,0.06);"></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--purple);">100%</div>
+        <div
+          style="font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;">
+          Open<br>Source</div>
+      </div>
+      <div
+        style="margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.1em;">
+        <div
+          style="width:32px;height:1px;background:linear-gradient(90deg,var(--purple),transparent);animation:scrollPulse 2s infinite;">
+        </div>
+        scroll to explore
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="fade-up">
+      <div class="section-tag">get in touch</div>
+      <h2 class="section-title">Let's Work Together</h2>
+      <p class="section-sub">Have a project in mind or just want to say hi? Pick whichever way feels right — I'm always
+        open to new conversations.</p>
+    </div>
+
+    <div class="contact-grid fade-up">
+      <!-- LEFT: Info -->
+      <div class="contact-info">
+
+        <!-- email -->
+        <a href="mailto:aryanrai0110@gmail.com" class="info-card">
+          <div class="info-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,12 2,6" />
+            </svg>
+          </div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">aryanrai0110@gmail.com</div>
+          </div>
+          <div class="info-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/aryanrai823/" class="info-card">
+          <div class="info-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </div>
+          <div>
+            <div class="info-label">LinkedIn</div>
+            <div class="info-value">linkedin.com/in/aryanrai823</div>
+          </div>
+          <div class="info-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+        </a>
+
+        <!-- Github -->
+        <a href="https://github.com/ar-AryanRai" class="info-card">
+          <div class="info-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+          </div>
+          <div>
+            <div class="info-label">GitHub</div>
+            <div class="info-value">github.com/ar-AryanRai</div>
+          </div>
+          <div class="info-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+        </a>
+
+        <!-- Whatsapp -->
+        <a href="https://wa.me/919205230110" class="info-card">
+          <div class="info-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+          </div>
+          <div>
+            <div class="info-label">WhatsApp</div>
+            <div class="info-value">+91 9XXXX XXXX0</div>
+          </div>
+          <div class="info-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg></div>
+        </a>
+
+        <div class="availability">
+          <div class="avail-dot"></div>
+          <div class="avail-text"><strong>Available for freelance</strong> — Mon to Fri, 9am–6pm IST</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="contact-form-wrap">
+        <div class="form-title">Send a Message</div>
+        <div class="form-subtitle">I'll get back to you within 24 hours. No spam, promise.</div>
+        <form class="contact-form" id="contactForm">
+          <!-- Web3Forms access key — sign up free at web3forms.com and replace with your key -->
+          <input type="hidden" name="access_key" value="b44de35f-be2f-4b7d-aca4-6cfbd0619bc1" />
+          <input type="hidden" name="subject" id="hiddenSubject" value="New message from portfolio" />
+          <input type="hidden" name="from_name" value="My Portfolio" />
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" name="name" class="form-input" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-input" placeholder="john@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" name="subject_line" id="subjectInput" class="form-input"
+              placeholder="Project inquiry, collaboration..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea name="message" class="form-textarea" placeholder="Tell me about your project or idea..."
+              required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+            Send Message
+          </button>
+        </form>
+
+        <!-- Toast notification -->
+        <div id="toast" style="
+          display:none;
+          position:fixed;
+          bottom:32px;
+          right:32px;
+          z-index:9999;
+          background:#14141f;
+          border:1px solid rgba(139,92,246,0.4);
+          border-radius:12px;
+          padding:18px 24px;
+          box-shadow:0 8px 40px rgba(139,92,246,0.25);
+          font-family:var(--mono);
+          font-size:13px;
+          color:var(--text);
+          align-items:center;
+          gap:12px;
+          min-width:280px;
+          animation:slideIn 0.35s ease;
+        ">
+          <div id="toastIcon"
+            style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          </div>
+          <div>
+            <div id="toastTitle" style="font-weight:700;margin-bottom:2px;"></div>
+            <div id="toastMsg" style="color:var(--muted);font-size:11px;"></div>
+          </div>
+        </div>
+
+        <style>
+          @keyframes slideIn {
+            from {
+              transform: translateY(20px);
+              opacity: 0;
+            }
+
+            to {
+              transform: translateY(0);
+              opacity: 1;
+            }
+          }
+        </style>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>Aryan Rai</span>. Built with ❤️ and lots of ☕</p>
+    <p>Designed & Developed by <span>Aryan Rai</span></p>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.style.left = mouseX - 5 + 'px';
+      cursor.style.top = mouseY - 5 + 'px';
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX - 18) * 0.12;
+      ringY += (mouseY - ringY - 18) * 0.12;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'scale(2.5)';
+        ring.style.transform = 'scale(1.5)';
+        ring.style.borderColor = 'rgba(139,92,246,0.8)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'scale(1)';
+        ring.style.transform = 'scale(1)';
+        ring.style.borderColor = 'rgba(139,92,246,0.5)';
+      });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Typewriter
+    const roles = ['Fullstack Developer', 'React Developer', 'API & UI Builder', 'MERN Stack Engineer'];
+    let roleIndex = 0, charIndex = 0, isDeleting = false;
+    const roleEl = document.querySelector('.hero-role');
+
+    function typeWriter() {
+      const current = roles[roleIndex];
+      const display = isDeleting ? current.slice(0, charIndex--) : current.slice(0, charIndex++);
+      roleEl.innerHTML = `// ${display}<span class="cursor-blink">_</span>`;
+      if (!isDeleting && charIndex > current.length) {
+        setTimeout(() => isDeleting = true, 2000);
+      } else if (isDeleting && charIndex < 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
+      setTimeout(typeWriter, isDeleting ? 40 : 80);
+    }
+    typeWriter();
+
+    // Contact form (Web3Forms)
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const toast = document.getElementById('toast');
+
+    function showToast(success, title, msg) {
+      const icon = document.getElementById('toastIcon');
+      const tTitle = document.getElementById('toastTitle');
+      const tMsg = document.getElementById('toastMsg');
+      icon.style.background = success ? 'rgba(139,92,246,0.2)' : 'rgba(239,68,68,0.2)';
+      icon.innerHTML = success
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      tTitle.textContent = title;
+      tMsg.textContent = msg;
+      toast.style.display = 'flex';
+      toast.style.animation = 'none';
+      void toast.offsetWidth;
+      toast.style.animation = 'slideIn 0.35s ease';
+      setTimeout(() => { toast.style.display = 'none'; }, 5000);
+    }
+
+    const spinStyle = document.createElement('style');
+    spinStyle.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+    document.head.appendChild(spinStyle);
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const subjectVal = document.getElementById('subjectInput').value.trim();
+      document.getElementById('hiddenSubject').value = subjectVal || 'New message from portfolio';
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 0.8s linear infinite"><circle cx="12" cy="12" r="10" stroke-dasharray="40" stroke-dashoffset="20"/></svg> Sending\u2026';
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+        const json = await res.json();
+        if (json.success) {
+          showToast(true, 'Message sent!', "I'll get back to you within 24 hours.");
+          form.reset();
+        } else {
+          showToast(false, 'Send failed', json.message || 'Please try again or email directly.');
+        }
+      } catch (err) {
+        showToast(false, 'Network error', 'Check your connection and try again.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message';
+      }
+    });
+  </script>
+</body>
+
+</html>
